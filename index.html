@@ -1,0 +1,629 @@
+!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little World ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="floating-hearts" aria-hidden="true">
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+    <!-- PASSWORD SCREEN -->
+    <section id="password-screen">
+
+        <h4>A Little Secret Between Us ♡</h4>
+
+        <h1>Only You Have The Key ♡</h1>
+
+        <p>
+            Before you enter, just know that
+            every detail here was made
+            with you in mind.
+        </p>
+
+        <input
+            type="password"
+            id="password-input"
+            placeholder="Enter our secret password..."
+        >
+
+        <button onclick="checkPassword()">
+            Unlock My Heart ♡
+        </button>
+
+        <p>One date. A thousand memories.</p>
+
+        <p id="error-message"></p>
+
+    </section>
+
+
+    <!-- WELCOME SCREEN -->
+    
+<section id="welcome-screen" style="display: none;">
+
+    <div class="welcome-heart">♥</div>
+
+    <h4>OUR LITTLE WORLD ♡</h4>
+
+    <h1>Hi, My Favorite Person! ♡</h1>
+
+    <div class="heart-divider">
+        ♡ ─── ♥ ─── ♡
+    </div>
+
+    <p class="welcome-message">
+        If I could do it all over again,<br>
+        I'd still choose you.
+    </p>
+
+    <p class="welcome-description">
+        A place where all our little moments live forever.
+    </p>
+
+    <button onclick="openStory()">
+        Open Our Story ♡
+    </button>
+
+    <p class="welcome-footer">
+        Made with love, just for you ♡
+    </p>
+
+</section>
+
+
+<!-- Our Story Main Page -->
+<section id="story-screen" style="display: none;">
+
+    <div class="story-header">
+        <div class="story-heart">♡</div>
+
+        <h4>OUR LITTLE WORLD</h4>
+
+        <h1>You & Me, Always. ♡</h1>
+
+        <p>
+            Every love story is beautiful,<br>
+            but ours is my favorite.
+        </p>
+    </div>
+
+    <div class="story-grid">
+
+        <button class="story-card" onclick="openSection('memories')">
+            <span class="card-icon">📸</span>
+            <span>Our Memories</span>
+            <small>Little moments, big feelings</small>
+        </button>
+
+        <button class="story-card" onclick="openSection('letters')">
+            <span class="card-icon">💌</span>
+            <span>Love Letters</span>
+            <small>Words from my heart</small>
+        </button>
+
+<button class="story-card" onclick="openSection('secret')">
+    <span class="card-icon">🎁</span>
+    <span>Secret Surprise</span>
+    <small>One last thing for you ♡</small>
+</button>
+
+        <button class="story-card" onclick="openSection('games')">
+            <span class="card-icon">🎮</span>
+            <span>Love Games</span>
+            <small>Let's play, my love!</small>
+        </button>
+
+        <button class="story-card" onclick="openSection('timeline')">
+            <span class="card-icon">🗓️</span>
+            <span>Our Timeline</span>
+            <small>From day one to forever</small>
+        </button>
+
+        <button class="story-card" onclick="openSection('playlist')">
+            <span class="card-icon">🎵</span>
+            <span>Our Playlist</span>
+            <small>Every song reminds me of you</small>
+        </button>
+
+    </div>
+
+    <p class="story-footer">
+        Made for Omar, with all my love ♡
+    </p>
+<div class="love-counter">
+    <div class="counter-heart">♥</div>
+
+    <p class="counter-label">OUR STORY BEGAN ON</p>
+
+    <h2>Since December 6, 2024 ♡</h2>
+
+    <p class="counter-arabic">
+        من يوم ما حكايتنا بدأت
+    </p>
+
+    <div class="counter-days">
+        <span id="love-days">...</span>
+        <span class="days-label">days together ♡</span>
+    </div>
+
+    <p class="counter-message">
+        Every day with you is a little piece of forever.
+    </p>
+
+    <p class="counter-translation">
+        كل يوم معاك هو حتة صغيرة من الأبدية.
+    </p>
+</div>
+</section>
+
+<!-- Our Love Quiz -->
+
+<section id="quiz-screen" style="display: none;">
+
+    <button class="back-button" onclick="backToStory()">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="quiz-container">
+
+        <div class="quiz-top-heart">♡</div>
+
+        <h4>A LITTLE GAME FOR MORI</h4>
+
+        <h1>How Well Do You Know Us? ♡</h1>
+
+        <p class="quiz-intro">
+            Ten little questions. One beautiful story.
+        </p>
+
+        <div class="quiz-progress">
+            <span id="question-number">Question 1 of 10</span>
+            <span id="quiz-hearts">♥ 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="quiz-question"></h2>
+
+        <div id="quiz-options"></div>
+
+        <p id="quiz-feedback" aria-live="polite"></p>
+
+        <button
+            id="next-question"
+            onclick="nextQuestion()"
+            style="display: none;"
+        >
+            Next Question ♡
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Our Love Quiz -->
+
+<section id="quiz-screen" style="display: none;">
+
+    <button class="back-button" onclick="backToStory()">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="quiz-container">
+
+        <div class="quiz-top-heart">♡</div>
+
+        <h4>A LITTLE GAME FOR MORI</h4>
+
+        <h1>How Well Do You Know Us? ♡</h1>
+
+        <p class="quiz-intro">
+            Ten little questions. One beautiful story.
+        </p>
+
+        <div class="quiz-progress">
+            <span id="question-number">Question 1 of 10</span>
+            <span id="quiz-hearts">♥ 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="quiz-question"></h2>
+
+        <div id="quiz-options"></div>
+
+        <p id="quiz-feedback" aria-live="polite"></p>
+
+        <button
+            id="next-question"
+            onclick="nextQuestion()"
+            style="display: none;"
+        >
+            Next Question ♡
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Our Love Quiz -->
+
+<section id="quiz-screen" style="display: none;">
+
+    <button class="back-button" onclick="backToStory()">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="quiz-container">
+
+        <div class="quiz-top-heart">♡</div>
+
+        <h4>A LITTLE GAME FOR MORI</h4>
+
+        <h1>How Well Do You Know Us? ♡</h1>
+
+        <p class="quiz-intro">
+            Ten little questions. One beautiful story.
+        </p>
+
+        <div class="quiz-progress">
+            <span id="question-number">Question 1 of 10</span>
+            <span id="quiz-hearts">♥ 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="quiz-question"></h2>
+
+        <div id="quiz-options"></div>
+
+        <p id="quiz-feedback" aria-live="polite"></p>
+
+        <button
+            id="next-question"
+            onclick="nextQuestion()"
+            style="display: none;"
+        >
+            Next Question ♡
+        </button>
+
+    </div>
+
+</section>
+<!-- Our Timeline -->
+<section id="timeline-screen" style="display: none;">
+
+    <button class="back-button" onclick="backToStory()">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="timeline-container">
+
+        <h1>Our Timeline ♡</h1>
+
+        <p class="timeline-intro">
+            Ten memories. One love story. Forever to go.
+        </p>
+
+        <div id="timeline-track" class="timeline-track">
+            <!-- Our 10 memories will go here -->
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Our Little Memory Box -->
+<section id="memories-screen" style="display: none;">
+
+    <button class="back-button" onclick="backToStory()">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="memories-container">
+
+        <p class="memories-eyebrow">A BOX FULL OF US ♡</p>
+
+        <h1>Our Little Memory Box</h1>
+
+        <p class="memories-intro">
+            Every picture holds a moment.
+            Every video keeps a little piece of us.
+            Let's relive our favorite memories together. ♡
+        </p>
+
+        <button
+            id="memory-box-button"
+            class="memory-box-button"
+            onclick="openMemoryBox()"
+            aria-label="Open our memory box"
+        >
+            <span class="memory-box-bow">♡</span>
+            <span class="memory-box-lid"></span>
+
+            <span class="memory-box-front">
+                <span class="memory-box-heart">♥</span>
+                <span>OUR MEMORIES</span>
+                <span class="memory-box-small">Made with love ♡</span>
+            </span>
+
+            <span class="memory-box-hint">Click to open ♡</span>
+        </button>
+
+        <div
+            id="memory-box-content"
+            class="memory-box-content"
+            style="display: none;"
+        >
+
+            <button
+                class="surprise-memory-button"
+                onclick="surpriseMemory()"
+            >
+                Surprise Me With a Memory ♡
+            </button>
+
+            <p class="memory-gallery-hint">
+                Pick a photo or video to relive a special moment. ♡
+            </p>
+
+            <div id="memory-gallery" class="memory-gallery"></div>
+
+        </div>
+
+    </div>
+
+    <div
+        id="memory-viewer"
+        class="memory-viewer"
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-label="A special memory"
+    >
+
+        <button
+            class="memory-viewer-close"
+            onclick="closeMemory()"
+            aria-label="Close memory"
+        >×</button>
+
+        <div
+            id="memory-viewer-media"
+            class="memory-viewer-media"
+        ></div>
+
+        <p
+            id="memory-viewer-caption"
+            class="memory-viewer-caption"
+        ></p>
+
+    </div>
+
+</section>
+
+ <script src="script.js"></script>
+
+<!-- Our Playlist Screen -->
+<section id="playlist-screen" style="display: none;">
+
+    <button onclick="closePlaylist()" class="back-button">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="playlist-container">
+        <p class="playlist-label">OUR LITTLE WORLD</p>
+        <h1>Our Playlist ♡</h1>
+        <p class="playlist-subtitle">
+            Every song reminds me of you
+        </p>
+
+<!-- Featured Song Card -->
+<div class="featured-song" id="featured-song" style="display: none;">
+
+    <div class="featured-cover">
+        <div class="cover-vinyl">
+            <div class="cover-heart">♡</div>
+        </div>
+        <p class="cover-caption">OUR LITTLE WORLD</p>
+    </div>
+
+    <div class="featured-song-info">
+        <p class="featured-label">NOW PLAYING ♡</p>
+        <h2 id="featured-title">اسم الأغنية</h2>
+        <p id="featured-artist">اسم المطرب</p>
+        <div class="featured-decoration">♡ ───── ♡</div>
+    </div>
+
+</div>
+
+        <div class="song-list">
+
+            <button class="song-item" onclick="playSong(0)">
+                <span class="song-number">01</span>
+                <span class="song-info">
+                    <strong>مش حبيبي بس</strong>
+                    <small>أنغام</small>
+                </span>
+                <span class="song-play" id="play-icon-0">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(1)">
+                <span class="song-number">02</span>
+                <span class="song-info">
+                    <strong>حظي ضحكلي</strong>
+                    <small>إليسا</small>
+                </span>
+                <span class="song-play" id="play-icon-1">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(2)">
+                <span class="song-number">03</span>
+                <span class="song-info">
+                    <strong>قصر بعيد</strong>
+                    <small>تامر عاشور</small>
+                </span>
+                <span class="song-play" id="play-icon-2">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(3)">
+                <span class="song-number">04</span>
+                <span class="song-info">
+                    <strong>إنتي السبب</strong>
+                    <small>BigSam</small>
+                </span>
+                <span class="song-play" id="play-icon-3">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(4)">
+                <span class="song-number">05</span>
+                <span class="song-info">
+                    <strong>يا صبية</strong>
+                    <small>BigSam</small>
+                </span>
+                <span class="song-play" id="play-icon-4">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(5)">
+                <span class="song-number">06</span>
+                <span class="song-info">
+                    <strong>تباعًا تباعًا</strong>
+                    <small>شيرين</small>
+                </span>
+                <span class="song-play" id="play-icon-5">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(6)">
+                <span class="song-number">07</span>
+                <span class="song-info">
+                    <strong>إيدك في إيدي</strong>
+                    <small>عمر جابر</small>
+                </span>
+                <span class="song-play" id="play-icon-6">▶</span>
+            </button>
+
+            <button class="song-item" onclick="playSong(7)">
+                <span class="song-number">08</span>
+                <span class="song-info">
+                    <strong>نفضل نرقص</strong>
+                    <small>أنغام</small>
+                </span>
+                <span class="song-play" id="play-icon-7">▶</span>
+            </button>
+
+        </div>
+
+        <div class="music-player">
+            <p id="now-playing">Choose a song ♡</p>
+            <audio id="playlist-audio" controls preload="none">
+                Your browser does not support audio playback.
+            </audio>
+        </div>
+    </div>
+</section>
+<!-- Our Love Letters Screen -->
+<section id="letters-screen" style="display: none;">
+
+    <button onclick="backToStory()" class="back-button">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="letters-container">
+        <p class="letters-label">OUR LITTLE WORLD</p>
+
+        <h1>Love Letters ♡</h1>
+
+        <p class="letters-subtitle">
+            Little pieces of my heart, written just for you.
+        </p>
+
+        <div id="letters-grid" class="letters-grid"></div>
+    </div>
+
+</section>
+
+<!-- SECRET SURPRISE SCREEN -->
+<section id="secret-surprise-screen" style="display: none;">
+
+    <button onclick="backToStory()" class="back-button">
+        ← Back to Our World ♡
+    </button>
+
+    <div class="secret-container">
+
+        <p class="secret-label">JUST FOR YOU, MORI</p>
+
+        <h1>One Last Surprise ♡</h1>
+
+        <p class="secret-subtitle">
+            A little piece of my heart, made just for you.
+        </p>
+
+        <div class="secret-video-wrapper">
+            <video
+                class="secret-video"
+                controls
+                playsinline
+                preload="metadata"
+            >
+                <source src="videos/DZTK6301.MP4" type="video/mp4">
+                Your browser does not support this video.
+            </video>
+        </div>
+
+        <div class="secret-letter">
+
+            <p class="secret-letter-label">A MESSAGE FROM MY HEART ♡</p>
+
+            <h2>To My Favorite Person, Mori ♡</h2>
+
+            <div class="secret-message" dir="ltr">
+
+I can’t imagine my life without you and that’s why I always choose to be a better person for you.
+
+I don’t think I’ll ever find the perfect words to describe what you mean to me, but I hope you never doubt how much you matter to me.
+
+I love having you in my life. I love the little things about us—our conversations, our laughs, even the moments when we don’t agree on anything. I love that I get to know you more every day and that even after everything we’ve been through, you’re still the person I want to share my days with.
+
+I know we’re not perfect and I don’t expect us to be. I just want us to keep choosing each other, to keep growing together, and to never stop making an effort. I want to be there for your good days and your bad ones, to celebrate your achievements, support you when things get difficult, and remind you that you don’t have to figure everything out alone.
+
+I hope life gives us many more years together, more memories, more laughter, and more reasons to be grateful that we found each other.
+
+I’m really glad it’s you, and if I had to choose all over again, I’d still choose you.
+
+I love you always and forever ♥
+
+            </div>
+
+            <p class="secret-signature">Always yours, Your girl ♡</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
