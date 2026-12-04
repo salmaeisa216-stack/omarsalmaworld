@@ -1,0 +1,2401 @@
+
+/* 1. Colors and general page style */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+
+    background: linear-gradient(
+        135deg,
+        #bad4e9,
+        #7acde2,
+        #c5e3e7
+    );
+
+    color: #0a2b61;
+}
+
+/* 2. Center the password and welcome screens */
+#password-screen,
+#welcome-screen {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 430px;
+
+    margin: 50px auto;
+    padding: 35px 25px;
+
+    background: rgba(255, 250, 252, 0.95);
+
+    border: 1px solid #b0b2b4;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 12px 35px rgba(177, 42, 83, 0.12);
+}
+
+/* 3. Small heading */
+h4 {
+    color: #545578;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* 4. Main headings */
+h1 {
+    color: #150e60;
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #b3d8f7;
+    font-size: 24px;
+}
+
+/* 5. Romantic messages */
+p {
+    color: #444352;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* 6. Password input */
+input[type="password"] {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 15px;
+    margin: 15px 0;
+
+    border: 1px solid #a0a8b3;
+    border-radius: 12px;
+
+    background: #dddfe2;
+    color: #0c184a;
+
+    font-size: 15px;
+    text-align: center;
+
+    outline: none;
+}
+
+/* Password input when selected */
+input[type="password"]:focus {
+    border-color: #b8d7f0;
+    box-shadow: 0 0 0 3px rgba(199, 53, 89, 0.12);
+}
+
+/* 7. Buttons */
+button {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #15749a,
+        #0f3375
+    );
+
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Button animation when touched or hovered */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(185, 31, 73, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* 8. Wrong password message */
+#error-message {
+    color: #dd3760;
+    font-size: 14px;
+}
+
+/* 9. Make the design comfortable on phones */
+@media (max-width: 480px) {
+    #password-screen,
+    #welcome-screen {
+        margin: 25px auto;
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/* قلوب متحركة في خلفية الموقع */
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* شكل كل قلب وحركته */
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #d04e7e;
+    opacity: 0;
+    font-size: 25px;
+    animation: floatUp 10s linear infinite;
+}
+
+/* أماكن وأحجام القلوب */
+.floating-hearts span:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+    font-size: 30px;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 22%;
+    animation-delay: 3s;
+    font-size: 30px;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 38%;
+    animation-delay: 1s;
+    font-size: 25px;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 55%;
+    animation-delay: 5s;
+    font-size: 30px;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 70%;
+    animation-delay: 2s;
+    font-size: 28px;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 85%;
+    animation-delay: 4s;
+    font-size: 37px;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 48%;
+    animation-delay: 7s;
+    font-size: 28px;
+}
+
+.floating-hearts span:nth-child(8) {
+    left: 95%;
+    animation-delay: 6s;
+    font-size: 20px;
+}
+
+/* حركة القلب من تحت لفوق */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.65;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* نخلي الكروت فوق القلوب */
+#password-screen,
+#welcome-screen {
+    position: relative;
+    z-index: 1;
+}
+
+/* تحسين شكل الكارت */
+#password-screen,
+#welcome-screen {
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.3s ease;
+}
+
+#password-screen:hover,
+#welcome-screen:hover {
+    box-shadow: 0 16px 40px rgba(177, 42, 83, 0.18);
+}
+
+/* لمسة ناعمة على العناوين */
+h1 {
+    text-shadow: 0 2px 12px rgba(217, 67, 105, 0.10);
+}
+
+/* حركة أنعم للأزرار */
+button {
+    box-shadow: 0 5px 14px rgba(185, 31, 73, 0.15);
+}
+
+button:hover {
+    box-shadow: 0 8px 20px rgba(185, 31, 73, 0.25);
+}
+
+/* Welcome Screen Design */
+
+.welcome-heart {
+    font-size: 55px;
+    color: #97d4e7;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* حركة نبض القلب */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* فاصل القلوب */
+.heart-divider {
+    color: #b3b7ba;
+    font-size: 20px;
+    margin: 20px 0;
+    letter-spacing: 4px;
+}
+
+/* رسالة الترحيب الأساسية */
+.welcome-message {
+    color: #041a46;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+/* وصف الموقع */
+.welcome-description {
+    color: #6b95ae;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* التوقيع أسفل الزرار */
+.welcome-footer {
+    color: #7aa0a4;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+/* ظهور ناعم لشاشة الترحيب */
+#welcome-screen {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Story Page */
+
+#story-screen {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 30px 20px;
+    animation: fadeIn 0.8s ease;
+}
+
+.story-header {
+    text-align: center;
+    background: rgba(255, 250, 252, 0.95);
+    border: 1px solid #a5bae1;
+    border-radius: 25px;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(177, 42, 83, 0.10);
+}
+
+.story-heart {
+    font-size: 55px;
+    color: #5373a9;
+    animation: heartbeat 1.5s infinite;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.story-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 160px;
+    padding: 20px 10px;
+
+    background: #FFF9FB;
+    color: #12406c;
+    border: 1px solid #F3C1D0;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(177, 42, 83, 0.08);
+    transition: 0.3s ease;
+}
+
+.story-card:hover {
+    background: #FFE1EA;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(177, 42, 83, 0.15);
+}
+
+.card-icon {
+    font-size: 35px;
+}
+
+.story-card span:not(.card-icon) {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.story-card small {
+    font-size: 12px;
+    color: #b8cceb;
+    font-weight: normal;
+    text-align: center;
+}
+
+.story-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #1c82a1;
+    margin-top: 30px;
+}
+
+@media (max-width: 480px) {
+    .story-grid {
+        gap: 10px;
+    }
+
+    .story-card {
+        min-height: 145px;
+        padding: 15px 8px;
+    }
+
+    .story-card span:not(.card-icon) {
+        font-size: 14px;
+    }
+}
+
+/* ==================================
+   OUR LITTLE WORLD - BLUE THEME
+================================== */
+
+:root {
+    --baby-blue: #DCEFFF;
+    --dusty-blue: #527DA5;
+    --deep-blue: #263E56;
+    --soft-grey: #DDE2E8;
+    --blue-grey: #AAB8C6;
+    --ice-white: #F5FAFF;
+    --text-grey: #667B8F;
+    --border-blue: #CBD9E6;
+}
+
+/* General Website Colors */
+
+body {
+    background: linear-gradient(
+        135deg,
+        #DCEFFF,
+        #E8F3FC,
+        #DDE2E8
+    );
+    color: var(--deep-blue);
+}
+
+/* Password, Welcome and Story Screens */
+
+#password-screen,
+#welcome-screen,
+.story-header {
+    background: rgba(250, 252, 255, 0.96);
+    border-color: var(--border-blue);
+    box-shadow: 0 12px 35px rgba(38, 62, 86, 0.10);
+}
+
+#password-screen:hover,
+#welcome-screen:hover {
+    box-shadow: 0 16px 40px rgba(38, 62, 86, 0.15);
+}
+
+/* Text Colors */
+
+h1,
+h2 {
+    color: var(--deep-blue);
+    text-shadow: none;
+}
+
+h4,
+.welcome-heart,
+.heart-divider,
+.story-heart {
+    color: var(--dusty-blue);
+}
+
+p,
+.welcome-description {
+    color: var(--text-grey);
+}
+
+.welcome-message,
+.story-footer,
+.welcome-footer {
+    color: var(--dusty-blue);
+}
+
+/* Password Input */
+
+input[type="password"] {
+    background: var(--ice-white);
+    border-color: var(--border-blue);
+    color: var(--deep-blue);
+}
+
+input[type="password"]:focus {
+    border-color: var(--dusty-blue);
+    box-shadow: 0 0 0 3px rgba(82, 125, 165, 0.15);
+}
+
+/* Main Buttons */
+
+button {
+    background: linear-gradient(
+        135deg,
+        #729EC4,
+        #527DA5
+    );
+    color: white;
+    box-shadow: 0 5px 14px rgba(38, 62, 86, 0.13);
+}
+
+button:hover {
+    box-shadow: 0 8px 20px rgba(38, 62, 86, 0.20);
+}
+
+/* Story Cards */
+
+.story-card {
+    background: var(--ice-white);
+    border-color: var(--border-blue);
+    color: var(--deep-blue);
+}
+
+.story-card:hover {
+    background: var(--baby-blue);
+}
+
+.story-card small {
+    color: var(--text-grey);
+}
+
+/* Floating Hearts */
+
+.floating-hearts span {
+    color: #c17ba5;
+}
+
+/* Wrong Password Message */
+
+#error-message {
+    color: #a2398c;
+}
+
+
+/* ==================================
+   LOVE QUIZ DESIGN
+================================== */
+
+/* Quiz Main Screen */
+
+#quiz-screen {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 600px;
+    margin: 30px auto;
+    animation: fadeIn 0.7s ease;
+}
+
+/* Quiz White Card */
+
+.quiz-container {
+    background: rgba(250, 252, 255, 0.96);
+    border: 1px solid var(--border-blue);
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(38, 62, 86, 0.10);
+}
+
+/* Animated Heart */
+
+.quiz-top-heart,
+.quiz-result-heart {
+    color: var(--dusty-blue);
+    font-size: 50px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Introduction */
+
+.quiz-intro {
+    font-size: 15px;
+    color: var(--text-grey);
+    margin-bottom: 30px;
+}
+
+/* Back Button */
+
+.back-button,
+.result-back-button {
+    width: auto;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    background: var(--ice-white);
+    color: var(--dusty-blue);
+    border: 1px solid var(--border-blue);
+}
+
+/* Question Counter and Hearts */
+
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    color: var(--dusty-blue);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Progress Bar */
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--soft-grey);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #91B9DA,
+        #527DA5
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Question Text */
+
+#quiz-question {
+    color: var(--deep-blue);
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Answer Options */
+
+#quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-button {
+    background: #EAF4FC;
+    color: var(--deep-blue);
+    border: 1px solid var(--border-blue);
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: none;
+}
+
+.option-button:hover:not(:disabled) {
+    background: var(--baby-blue);
+    transform: translateY(-2px);
+}
+
+/* Correct Answer */
+
+.option-button.correct {
+    background: #DFEFE8;
+    color: #326B58;
+    border-color: #9FC8B7;
+}
+
+/* Wrong Answer */
+
+.option-button.wrong {
+    background: #E7E8ED;
+    color: #626B7C;
+    border-color: #AAB8C6;
+}
+
+.option-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+/* Answer Feedback */
+
+#quiz-feedback {
+    min-height: 25px;
+    font-size: 14px;
+    color: var(--dusty-blue);
+    margin: 20px 0;
+}
+
+/* Next Question Button */
+
+#next-question {
+    margin-top: 10px;
+}
+
+/* Final Result */
+
+.quiz-result {
+    text-align: center;
+}
+
+.quiz-result h2 {
+    color: var(--deep-blue);
+    font-size: 28px;
+}
+
+.quiz-result p {
+    color: var(--text-grey);
+    line-height: 1.9;
+}
+
+/* Mobile Design */
+
+@media (max-width: 480px) {
+    #quiz-screen {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .quiz-container {
+        padding: 25px 18px;
+    }
+
+    #quiz-question {
+        font-size: 19px;
+    }
+
+    .option-button {
+        font-size: 14px;
+        padding: 14px 10px;
+    }
+}
+.welcome-heart,
+.story-heart,
+.quiz-top-heart,
+.quiz-result-heart {
+    color: #F48FB1;
+}
+
+/* ==================================
+   OUR LOVE COUNTER ♡
+================================== */
+
+.love-counter {
+    width: 88%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 30px 22px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(145deg, #F5FAFF, #DCEFFF);
+    border: 1px solid #CBD9E6;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(82, 125, 165, 0.15);
+    animation: fadeIn 1s ease;
+}
+
+.counter-heart {
+    color: #F48FB1;
+    font-size: 48px;
+    animation: heartbeat 1.5s infinite;
+    line-height: 1.3;
+}
+
+.counter-label {
+    margin: 12px 0;
+    color: #527DA5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.love-counter h2 {
+    margin: 12px 0;
+    color: #263E56;
+    font-size: 23px;
+}
+
+.counter-arabic {
+    color: #667B8F;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.counter-days {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 20px 0;
+}
+
+#love-days {
+    color: #527DA5;
+    font-size: clamp(48px, 12vw, 68px);
+    font-weight: bold;
+    line-height: 1.2;
+    text-shadow: 0 3px 12px rgba(82, 125, 165, 0.12);
+}
+
+.days-label {
+    color: #667B8F;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.counter-message {
+    color: #263E56;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 22px 0 6px;
+}
+
+.counter-translation {
+    color: #667B8F;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .love-counter {
+        padding: 25px 16px;
+        margin: 25px auto;
+    }
+
+    .love-counter h2 {
+        font-size: 20px;
+    }
+
+    .counter-label {
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================
+   OUR TIMELINE
+========================= */
+
+#timeline-screen {
+    min-height: 100vh;
+    padding: 40px 25px;
+    background: linear-gradient(145deg, #edf6fc, #dcebf5, #f4f7fa);
+    box-sizing: border-box;
+}
+
+.timeline-container {
+    max-width: 1200px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.timeline-container h1 {
+    color: #476b88;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.timeline-intro {
+    color: #8295a5;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 55px;
+}
+
+/* Horizontal timeline */
+
+.timeline-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 55px;
+    overflow-x: auto;
+    padding: 25px 15px 45px;
+    scroll-behavior: smooth;
+    scrollbar-color: #a9c9df transparent;
+}
+
+/* Each memory */
+
+.timeline-item {
+    flex: 0 0 220px;
+    position: relative;
+}
+
+/* Connecting line between photos */
+
+.timeline-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 145px;
+    left: calc(100% + 7px);
+    width: 41px;
+    height: 2px;
+    background: #a9c9df;
+}
+
+/* Flip card */
+
+.timeline-card {
+    display: block;
+    width: 220px;
+    height: 300px;
+    padding: 0;
+    border: 0;
+    border-radius: 15px;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1200px;
+}
+
+.timeline-card-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+}
+
+.timeline-card.flipped .timeline-card-inner {
+    transform: rotateY(180deg);
+}
+
+.timeline-card-front,
+.timeline-card-back {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 15px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 8px 25px rgba(76, 110, 140, 0.16);
+}
+
+/* Photo side */
+
+.timeline-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Message side */
+
+.timeline-card-back {
+    box-sizing: border-box;
+    padding: 22px 17px;
+    background: #fff;
+    color: #476b88;
+    transform: rotateY(180deg);
+    overflow-y: auto;
+    white-space: pre-line;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.9;
+    text-align: center;
+    scrollbar-width: thin;
+}
+
+/* First and last photo titles */
+
+.timeline-photo-title {
+    color: #557b99;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 18px;
+    line-height: 1.5;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #timeline-screen {
+        padding: 25px 12px;
+    }
+
+    .timeline-container h1 {
+        font-size: 30px;
+    }
+
+    .timeline-track {
+        gap: 45px;
+    }
+
+    .timeline-item {
+        flex-basis: 200px;
+    }
+
+    .timeline-card {
+        width: 200px;
+        height: 285px;
+    }
+
+    .timeline-item:not(:last-child)::after {
+        top: 140px;
+        width: 31px;
+    }
+}
+
+/* Staggered Timeline - Up and Down */
+
+.timeline-track {
+    align-items: flex-start;
+}
+
+.timeline-item:nth-child(even) {
+    margin-top: 100px;
+}
+
+.timeline-item:nth-child(odd) {
+    margin-top: 0;
+}
+
+.timeline-item:not(:last-child)::after {
+    top: 145px;
+}
+
+
+/* =================================
+   OUR LITTLE MEMORY BOX
+================================= */
+
+#memories-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px 22px 70px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at top, #ffffff 0%, transparent 55%),
+        linear-gradient(145deg, #edf6fc, #dcebf5 55%, #f4f7fa);
+    color: #476b88;
+    text-align: center;
+}
+
+.memories-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 25px auto 0;
+}
+
+.memories-eyebrow {
+    margin: 25px 0 10px;
+    color: #a77d9b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.memories-container h1 {
+    margin: 0;
+    color: #476b88;
+    font-size: clamp(28px, 5vw, 44px);
+    font-family: Georgia, serif;
+    font-weight: 500;
+}
+
+.memories-intro {
+    max-width: 520px;
+    margin: 18px auto 35px;
+    color: #718ba0;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* The gift box */
+
+.memory-box-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 230px;
+    height: 220px;
+    margin: 65px auto 45px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 800px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.memory-box-front {
+    position: absolute;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 190px;
+    height: 125px;
+    box-sizing: border-box;
+    border: 1px solid #b7d3e6;
+    border-radius: 8px 8px 15px 15px;
+    background: linear-gradient(145deg, #c7e3f5, #a7cde8);
+    box-shadow: 0 16px 25px rgba(86, 125, 154, 0.2);
+    color: #476b88;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+.memory-box-heart {
+    color: #d68eae;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.memory-box-small {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.memory-box-lid {
+    position: absolute;
+    top: 40px;
+    left: 12px;
+    width: 206px;
+    height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #b7d3e6;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #d9edfa, #b6d8ee);
+    box-shadow: 0 5px 10px rgba(86, 125, 154, 0.12);
+    transform-origin: left bottom;
+    z-index: 3;
+    transition: transform 0.8s ease;
+}
+
+.memory-box-bow {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    color: #d68eae;
+    font-size: 40px;
+    line-height: 1;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.memory-box-hint {
+    position: absolute;
+    bottom: -12px;
+    width: 100%;
+    color: #718ba0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    animation: memoryHintPulse 2s infinite;
+}
+
+.memory-box-button:hover .memory-box-front {
+    box-shadow: 0 20px 30px rgba(86, 125, 154, 0.27);
+}
+
+.memory-box-button:hover .memory-box-lid {
+    transform: rotate(-12deg) translateY(-8px);
+}
+
+.memory-box-button.opened .memory-box-lid {
+    transform: rotate(-28deg) translate(-15px, -25px);
+}
+
+.memory-box-button.opened .memory-box-bow {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.memory-box-button.opened .memory-box-front {
+    box-shadow: 0 0 35px rgba(214, 142, 174, 0.18);
+}
+
+@keyframes memoryHintPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Gallery controls */
+
+.memory-box-content {
+    max-width: 1100px;
+    margin: 45px auto 0;
+    animation: memoryGalleryAppear 0.8s ease both;
+}
+
+@keyframes memoryGalleryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.surprise-memory-button {
+    display: inline-block;
+    margin: 0 auto 18px;
+    padding: 14px 24px;
+    border: 1px solid #a9c9df;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #c7e3f5, #e5f2fa);
+    box-shadow: 0 7px 18px rgba(86, 125, 154, 0.12);
+    color: #476b88;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.surprise-memory-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(86, 125, 154, 0.2);
+}
+
+.memory-gallery-hint {
+    margin: 0 0 30px;
+    color: #718ba0;
+    font-size: 13px;
+}
+
+/* Scattered Polaroid gallery */
+
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    align-items: start;
+    gap: 35px 28px;
+    width: 100%;
+    padding: 15px 5px 35px;
+    box-sizing: border-box;
+}
+
+.memory-polaroid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 10px 15px;
+    border: 1px solid #e6e8eb;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 7px 18px rgba(66, 93, 115, 0.14);
+    color: #476b88;
+    cursor: pointer;
+    text-align: center;
+    transform: rotate(var(--memory-tilt, 0deg));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: memoryPhotoAppear 0.55s ease both;
+    animation-delay: var(--memory-delay, 0s);
+}
+
+.memory-polaroid:nth-child(3n) {
+    --memory-tilt: 2.5deg;
+}
+
+.memory-polaroid:nth-child(3n + 1) {
+    --memory-tilt: -2deg;
+}
+
+.memory-polaroid:nth-child(4n) {
+    --memory-tilt: 1deg;
+}
+
+.memory-polaroid:hover {
+    z-index: 2;
+    transform: rotate(0deg) translateY(-7px) scale(1.035);
+    box-shadow: 0 15px 28px rgba(66, 93, 115, 0.22);
+}
+
+.memory-polaroid img,
+.memory-polaroid video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    object-fit: cover;
+    border-radius: 2px;
+    background: #e4eff6;
+}
+
+.memory-polaroid-label {
+    display: block;
+    padding: 13px 3px 0;
+    color: #68839a;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.memory-video-thumb {
+    position: relative;
+    display: block;
+}
+
+.memory-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(71, 107, 136, 0.78);
+    color: white;
+    font-size: 21px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+@keyframes memoryPhotoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--memory-tilt, 0deg));
+    }
+}
+
+/* Full-size memory viewer */
+
+.memory-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-sizing: border-box;
+    padding: 65px 20px 25px;
+    overflow-y: auto;
+    background: rgba(28, 45, 60, 0.88);
+    backdrop-filter: blur(8px);
+    animation: memoryGalleryAppear 0.25s ease both;
+}
+
+.memory-viewer-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.memory-viewer-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.memory-viewer-media img,
+.memory-viewer-media video {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    border: 8px solid white;
+    border-radius: 4px;
+    background: #e4eff6;
+    object-fit: contain;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.memory-viewer-caption {
+    max-width: 650px;
+    margin: 0;
+    color: #f3f8fc;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #memories-screen {
+        padding: 20px 13px 45px;
+    }
+
+    .memory-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 15px;
+        padding-inline: 2px;
+    }
+
+    .memory-polaroid {
+        padding: 7px 7px 12px;
+    }
+
+    .memory-polaroid-label {
+        font-size: 11px;
+    }
+
+    .memory-box-button {
+        transform: scale(0.92);
+        margin-top: 45px;
+        margin-bottom: 30px;
+    }
+
+    .memory-viewer-media img,
+    .memory-viewer-media video {
+        max-height: 55vh;
+    }
+
+    .memory-viewer-caption {
+        font-size: 14px;
+    }
+}
+
+
+/* Our Playlist - Romantic Vinyl Records */
+#playlist-screen {
+    min-height: 100vh;
+    padding: 30px 18px 50px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #edf6fc, #dcebf5, #f4f7fa);
+    color: #36566f;
+}
+
+.playlist-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 25px auto;
+}
+
+.playlist-label {
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #7b9db8;
+}
+
+#playlist-screen h1 {
+    text-align: center;
+    color: #476b88;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.playlist-subtitle {
+    text-align: center;
+    color: #829bad;
+    margin-bottom: 35px;
+}
+
+/* Vinyl grid */
+.song-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 14px;
+    justify-items: center;
+}
+
+/* Each song */
+.song-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 5px 14px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: #476b88;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.song-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Round vinyl record */
+.song-number {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 145px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 0;
+    background:
+        radial-gradient(circle,
+            #e8dce7 0 5%,
+            #c6d9e8 5.5% 9%,
+            #233b51 9.5% 11%,
+            transparent 11.5%),
+        repeating-radial-gradient(
+            circle,
+            #263d52 0 2px,
+            #344e65 3px 4px,
+            #1e3245 5px 6px
+        );
+    box-shadow:
+        0 9px 18px rgba(44, 72, 96, 0.22),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.09);
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+/* Pastel center label */
+.song-number::before {
+    content: "♡";
+    position: absolute;
+    inset: 34%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #dcebf5, #b8d4e8);
+    color: #6d8ba5;
+    font-size: 24px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.song-number::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #526f88;
+}
+
+/* Different romantic center colors */
+.song-item:nth-child(2) .song-number::before {
+    background: linear-gradient(145deg, #f2e6ed, #dfc8db);
+    color: #9a718e;
+}
+
+.song-item:nth-child(3) .song-number::before {
+    background: linear-gradient(145deg, #d6e8f4, #a9cbe2);
+}
+
+.song-item:nth-child(4) .song-number::before {
+    background: linear-gradient(145deg, #e7eaf0, #c6d2e0);
+}
+
+.song-item:nth-child(5) .song-number::before {
+    background: linear-gradient(145deg, #f1e0e9, #dfbfd2);
+    color: #9a718e;
+}
+
+.song-item:nth-child(6) .song-number::before {
+    background: linear-gradient(145deg, #dcebf5, #b8d4e8);
+}
+
+.song-item:nth-child(7) .song-number::before {
+    background: linear-gradient(145deg, #e8e9ef, #c6d2e0);
+}
+
+.song-item:nth-child(8) .song-number::before {
+    background: linear-gradient(145deg, #f2e6ed, #dfc8db);
+    color: #9a718e;
+}
+
+.song-item:hover .song-number {
+    transform: rotate(12deg);
+    box-shadow: 0 12px 24px rgba(44, 72, 96, 0.28);
+}
+
+/* Song titles */
+.song-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.song-info strong {
+    color: #476b88;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.song-info small {
+    color: #91a7b8;
+    font-size: 11px;
+}
+
+/* Play button */
+.song-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #d7eaf7;
+    color: #476b88;
+    font-size: 12px;
+    box-shadow: 0 4px 10px rgba(80, 119, 148, 0.12);
+}
+
+/* Current audio player */
+.music-player {
+    margin: 35px auto 0;
+    max-width: 500px;
+    padding: 22px;
+    border: 1px solid rgba(137, 174, 201, 0.3);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 8px 24px rgba(80, 119, 148, 0.1);
+}
+
+#now-playing {
+    color: #476b88;
+    text-align: center;
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+#playlist-audio {
+    display: block;
+    width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 600px) {
+    .song-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 12px;
+    }
+
+    .song-number {
+        width: min(100%, 135px);
+    }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+    #playlist-screen {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .song-number {
+        width: min(100%, 115px);
+    }
+
+    .song-info strong {
+        font-size: 12px;
+    }
+}
+
+/* Vinyl spinning while music plays */
+.song-number.record-playing {
+    animation: vinyl-spin 3s linear infinite;
+}
+
+@keyframes vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.song-item:has(.record-playing) .song-play {
+    background: #bcd9ec;
+    color: #36566f;
+}
+
+
+/* Featured Song Card */
+.featured-song {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    max-width: 560px;
+    margin: 25px auto 35px;
+    padding: 22px;
+    border: 1px solid rgba(137, 174, 201, 0.35);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 32px rgba(60, 94, 120, 0.13);
+    animation: featured-appear 0.4s ease;
+}
+
+.featured-cover {
+    flex: 0 0 190px;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(145deg, #dcebf5, #f1e0e9);
+    overflow: hidden;
+}
+
+.cover-vinyl {
+    width: 125px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, #dcebf5 0 13%, #263d52 14% 17%,
+        transparent 18%),
+        repeating-radial-gradient(circle, #263d52 0 2px, #405b72 3px 5px);
+    box-shadow: 0 8px 18px rgba(35, 59, 81, 0.25);
+}
+
+.cover-heart {
+    color: #9a718e;
+    font-size: 30px;
+    z-index: 1;
+}
+
+.cover-caption {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #476b88;
+}
+
+.featured-song-info {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.featured-label {
+    color: #91a7b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.featured-song-info h2 {
+    color: #36566f;
+    font-size: 23px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#featured-artist {
+    color: #829bad;
+    font-size: 15px;
+}
+
+.featured-decoration {
+    color: #bd91b0;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+@keyframes featured-appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smaller vinyl records under the featured song */
+.playlist-container.has-selected-song .song-list {
+    gap: 12px;
+}
+
+.playlist-container.has-selected-song .song-number {
+    width: min(100%, 85px);
+}
+
+.playlist-container.has-selected-song .song-item {
+    gap: 7px;
+    padding: 6px 3px;
+}
+
+.playlist-container.has-selected-song .song-info strong {
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .featured-song {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .featured-cover {
+        flex-basis: 125px;
+        border-radius: 15px;
+    }
+
+    .cover-vinyl {
+        width: 85px;
+    }
+
+    .featured-song-info h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* ==============================
+   Love Letters - Our Little World
+   ============================== */
+
+#letters-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 25px 20px 60px;
+    background: linear-gradient(
+        145deg,
+        #edf6fc,
+        #dcebf5,
+        #f4f7fa
+    );
+    color: #476b88;
+}
+
+.letters-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.letters-label {
+    margin-top: 35px;
+    color: #789bb8;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.letters-container h1 {
+    margin: 15px 0;
+    color: #476b88;
+    font-size: clamp(30px, 5vw, 44px);
+}
+
+.letters-subtitle {
+    margin: 0 auto 40px;
+    color: #7892a8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.letters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 22px;
+    align-items: start;
+    margin: 0 auto;
+}
+
+.letter-envelope {
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+    margin: 0 auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+    text-align: center;
+    perspective: 1000px;
+}
+
+.envelope-scene {
+    position: relative;
+    height: 175px;
+    width: 100%;
+    filter: drop-shadow(0 8px 10px rgba(71, 107, 136, 0.12));
+    transition: transform 0.3s ease;
+}
+
+.letter-envelope:hover .envelope-scene {
+    transform: translateY(-5px);
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 20px 0 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #d7eafa, #b9d5eb);
+    border: 1px solid #b3cee3;
+}
+
+.envelope-paper {
+    position: absolute;
+    z-index: 1;
+    left: 10%;
+    right: 10%;
+    bottom: 10px;
+    height: 125px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 15px 10px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: #fffdfb;
+    color: #587995;
+    font-size: 13px;
+    transition: transform 0.6s ease;
+}
+
+.envelope-flap {
+    position: absolute;
+    z-index: 3;
+    inset: 20px 0 auto;
+    height: 100px;
+    background: #c5dff2;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    backface-visibility: hidden;
+}
+
+.envelope-front {
+    position: absolute;
+    z-index: 2;
+    inset: 20px 0 0;
+    background: linear-gradient(
+        35deg,
+        transparent 49.5%,
+        #a9c9df 50%,
+        transparent 50.5%
+    );
+    pointer-events: none;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 76px;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #f2b8c6;
+    color: #fff;
+    font-size: 21px;
+    box-shadow: 0 3px 8px rgba(150, 91, 111, 0.18);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.letter-envelope.is-open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter-envelope.is-open .envelope-paper {
+    transform: translateY(-48px);
+}
+
+.letter-envelope.is-open .envelope-seal {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+}
+
+.letter-envelope.is-read .envelope-seal {
+    background: #e89bb0;
+}
+
+.letter-envelope.is-read .envelope-seal::after {
+    content: "♥";
+}
+
+.letter-envelope.is-read .envelope-seal {
+    font-size: 0;
+}
+
+.letter-envelope.is-read .envelope-seal::after {
+    font-size: 18px;
+}
+
+.letter-title {
+    display: block;
+    margin-top: 12px;
+    color: #476b88;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.letter-hint {
+    display: block;
+    margin-top: 5px;
+    color: #8ba5b9;
+    font-size: 12px;
+}
+
+.letter-envelope:focus-visible {
+    outline: 3px solid #e89bb0;
+    outline-offset: 6px;
+    border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+    .letters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+    }
+
+    .envelope-scene {
+        height: 145px;
+    }
+
+    .envelope-paper {
+        height: 105px;
+    }
+
+    .envelope-flap {
+        height: 85px;
+    }
+
+    .envelope-seal {
+        top: 67px;
+    }
+
+    .letter-title {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .letters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-envelope {
+        max-width: 270px;
+    }
+}
+
+/* ========================================
+   OPEN LOVE LETTER — OUR LITTLE WORLD
+   ======================================== */
+
+.love-letter-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.love-letter-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(37, 61, 81, 0.65);
+    backdrop-filter: blur(6px);
+    animation: letterOverlayIn 0.3s ease;
+}
+
+.love-letter-paper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 35px 32px;
+    border: 1px solid #d8e6f0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #fffefd, #f4f9fd);
+    box-shadow: 0 20px 60px rgba(25, 49, 69, 0.28);
+    color: #476b88;
+    animation: letterPaperIn 0.4s ease;
+}
+
+.love-letter-close {
+    position: sticky;
+    top: 0;
+    float: left;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: -15px 0 0 -15px;
+    border: none;
+    border-radius: 50%;
+    background: #e4eff8;
+    color: #476b88;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.love-letter-close:hover {
+    background: #f2b8c6;
+    transform: rotate(90deg);
+}
+
+.love-letter-small-label {
+    margin: 5px 0 14px;
+    color: #91abc0;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+#love-letter-modal-title {
+    clear: both;
+    margin: 15px 0 25px;
+    color: #476b88;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4vw, 30px);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.love-letter-message {
+    color: #536f86;
+    font-size: 16px;
+    line-height: 2.1;
+    text-align: right;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.love-letter-signature {
+    margin: 28px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #dce8f1;
+    color: #d98da5;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    text-align: center;
+}
+
+@keyframes letterOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes letterPaperIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .love-letter-modal {
+        padding: 12px;
+    }
+
+    .love-letter-paper {
+        max-height: 88vh;
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .love-letter-message {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    .love-letter-close {
+        margin: -8px 0 0 -8px;
+    }
+}
+
+/* ========================================
+   OUR LITTLE WORLD — SOFT PAGE ANIMATIONS
+   ======================================== */
+
+@keyframes softPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#story-screen,
+#quiz-screen,
+#timeline-screen,
+#memories-screen,
+#playlist-screen,
+#letters-screen {
+    animation: softPageEnter 0.65s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #story-screen,
+    #quiz-screen,
+    #timeline-screen,
+    #memories-screen,
+    #playlist-screen,
+    #letters-screen {
+        animation: none;
+    }
+}
+
+/* ========================================
+   SECRET SURPRISE — OUR LITTLE WORLD
+   ======================================== */
+
+#secret-surprise-screen {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 25px 20px 70px;
+    background: linear-gradient(
+        145deg,
+        #edf6fc,
+        #dcebf5,
+        #f4f7fa
+    );
+    color: #476b88;
+}
+
+.secret-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    animation: softPageEnter 0.7s ease both;
+}
+
+.secret-label {
+    margin-top: 35px;
+    color: #91abc0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.secret-container h1 {
+    margin: 15px 0;
+    color: #476b88;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 46px);
+}
+
+.secret-subtitle {
+    margin-bottom: 35px;
+    color: #7892a8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.secret-video-wrapper {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 45px;
+    padding: 9px;
+    box-sizing: border-box;
+    border: 1px solid #c9ddea;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 15px 35px rgba(71, 107, 136, 0.13);
+}
+
+.secret-video {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    border-radius: 11px;
+    background: #dcebf5;
+    object-fit: contain;
+}
+
+.secret-letter {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 45px;
+    box-sizing: border-box;
+    border: 1px solid #dce8f1;
+    border-radius: 16px;
+    background: #fffefd;
+    box-shadow: 0 12px 35px rgba(71, 107, 136, 0.10);
+    text-align: center;
+}
+
+.secret-letter-label {
+    margin: 0 0 15px;
+    color: #d98da5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.secret-letter h2 {
+    margin: 0 0 30px;
+    color: #476b88;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 29px);
+    line-height: 1.5;
+}
+
+.secret-message {
+    color: #536f86;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 2.1;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.secret-signature {
+    margin: 35px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid #e3ebf2;
+    color: #d98da5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    #secret-surprise-screen {
+        padding: 20px 13px 45px;
+    }
+
+    .secret-video-wrapper {
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    .secret-letter {
+        padding: 28px 20px;
+    }
+
+    .secret-message {
+        font-size: 15px;
+        line-height: 2;
+    }
+}
+
